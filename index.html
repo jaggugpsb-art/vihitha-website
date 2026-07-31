@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VIHITHA - Reselling premium, handcrafted Indian ethnic wear in the USA. Discover designer sarees, lehengas, kurtas, and kids ethnic wear. Fast USA delivery.">
+    <title>VIHITHA | Premium Indian Ethnic Wear in USA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Alert Bar -->
+    <div class="top-banner" id="top-promo-banner">
+        <span><i class="fa-solid fa-plane-departure"></i> Free Express Shipping from India to USA on orders over $150!</span>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="main-header" id="main-nav-header">
+        <div class="header-container">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#home" class="logo" id="header-logo">
+                <span class="logo-text">VIHITHA</span>
+                <span class="logo-subtext">INDIAN COUTURE</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" id="nav-navigation-menu">
+                <a href="#home" class="nav-item active" id="nav-link-home">Home</a>
+                <a href="#category/women" class="nav-item" id="nav-link-women">Women</a>
+                <a href="#category/men" class="nav-item" id="nav-link-men">Men</a>
+                <a href="#category/kids" class="nav-item" id="nav-link-kids">Kids</a>
+                <a href="#returns" class="nav-item" id="nav-link-returns">Returns</a>
+                <a href="#contact" class="nav-item" id="nav-link-contact">Contact Us</a>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="header-controls" id="header-user-controls">
+                <!-- Search Bar -->
+                <div class="search-container" id="search-bar-wrapper">
+                    <input type="text" class="search-input" id="search-input-field" placeholder="Search sarees, lehengas, kurtas...">
+                    <button class="search-btn" id="search-trigger-btn" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <!-- Search Suggestions Dropdown -->
+                    <div class="search-suggestions" id="search-dropdown-suggestions"></div>
+                </div>
+
+                <!-- Wishlist Toggle -->
+                <button class="control-btn" id="wishlist-toggle-btn" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="control-badge" id="wishlist-count-badge">0</span>
+                </button>
+
+                <!-- Cart Toggle -->
+                <button class="control-btn" id="cart-toggle-btn" aria-label="Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="control-badge" id="cart-count-badge">0</span>
+                </button>
+
+                <!-- Account / Authentication -->
+                <div class="account-menu-wrapper" id="account-menu-container">
+                    <button class="control-btn" id="account-menu-btn" aria-label="User Account">
+                        <i class="fa-regular fa-user"></i>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div class="account-dropdown" id="account-dropdown-menu">
+                        <div class="dropdown-header" id="account-dropdown-user-info">
+                            <p class="user-name">Guest User</p>
+                            <p class="user-role">Sign in to shop</p>
+                        </div>
+                        <hr>
+                        <div class="dropdown-links" id="account-dropdown-links-list">
+                            <a href="#account" id="account-profile-link"><i class="fa-regular fa-id-card"></i> My Orders</a>
+                            <a href="#admin" id="admin-panel-link" class="admin-only-link"><i class="fa-solid fa-sliders"></i> Admin Panel</a>
+                            <a href="#" id="auth-logout-btn" style="display: none;"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
+                            <a href="#" id="auth-login-trigger" class="guest-only-link"><i class="fa-solid fa-sign-in-alt"></i> Sign In / Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="app-view">
+        <!-- Views will be dynamically injected here by app.js -->
+        <div class="loading-view" id="loading-spinner">
+            <div class="spinner"></div>
+            <p>Curating Beautiful Collection...</p>
+        </div>
+    </main>
+
+    <!-- Slide-out Cart Drawer -->
+    <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3>Shopping Bag (<span id="cart-total-qty">0</span>)</h3>
+            <button class="close-drawer-btn" id="close-cart-btn" aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="cart-drawer-items">
+            <!-- Cart items injected here -->
+            <div class="empty-state">
+                <i class="fa-solid fa-bag-shopping empty-icon"></i>
+                <p>Your shopping bag is empty</p>
+                <a href="#category/women" class="btn btn-primary btn-sm">Explore Collection</a>
+            </div>
+        </div>
+        <div class="drawer-footer" id="cart-drawer-footer" style="display: none;">
+            <div class="cart-totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal-val">$0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Shipping from India</span>
+                    <span id="cart-shipping-val">Calculated next</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="cart-checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Slide-out Wishlist Drawer -->
+    <div class="drawer-overlay" id="wishlist-drawer-overlay"></div>
+    <div class="drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h3>Favorites (<span id="wishlist-total-qty">0</span>)</h3>
+            <button class="close-drawer-btn" id="close-wishlist-btn" aria-label="Close wishlist">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="wishlist-drawer-items">
+            <!-- Wishlist items injected here -->
+            <div class="empty-state">
+                <i class="fa-regular fa-heart empty-icon"></i>
+                <p>Your wishlist is empty</p>
+                <a href="#category/women" class="btn btn-primary btn-sm">Explore Collection</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal (Sign Up / Login) -->
+    <div class="modal-backdrop" id="auth-modal-backdrop"></div>
+    <div class="modal" id="auth-modal">
+        <button class="close-modal-btn" id="close-auth-modal-btn" aria-label="Close authentication window">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login">Login</button>
+            <button class="auth-tab" id="tab-register">Register</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form class="auth-form" id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email or Username</label>
+                <input type="text" id="login-email" required placeholder="Enter admin for demo">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required placeholder="Enter admin123 for demo">
+            </div>
+            <div class="form-feedback error" id="login-error-msg"></div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            <button type="button" class="btn btn-secondary btn-block" id="guest-login-btn" style="margin-top: 12px;"><i class="fa-regular fa-circle-user"></i> Continue as Guest</button>
+        </form>
+
+        <!-- Register Form -->
+        <form class="auth-form" id="register-form" style="display: none;">
+            <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" required placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" required placeholder="name@domain.com">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" required placeholder="Choose a secure password">
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="reg-agree" required>
+                <label for="reg-agree">I agree to the Terms & Conditions and Privacy Policy</label>
+            </div>
+            <div class="form-feedback error" id="register-error-msg"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-backdrop" id="product-quick-view-backdrop"></div>
+    <div class="modal modal-lg" id="product-quick-view-modal">
+        <button class="close-modal-btn" id="close-product-modal-btn" aria-label="Close details">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="quick-view-grid" id="quick-view-content-wrapper">
+            <!-- Injected by app.js -->
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-messages-container"></div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>VIHITHA</h3>
+                <p>Reselling handcrafted, high-quality ethnic couture directly from skilled weavers and artisans in India to fashion lovers in the United States.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Shop Categories</h4>
+                <ul>
+                    <li><a href="#category/women">Women's Couture</a></li>
+                    <li><a href="#category/men">Men's Traditional</a></li>
+                    <li><a href="#category/kids">Kids Festive Wear</a></li>
+                    <li><a href="#category/women">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#returns">Returns & Refunds</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#contact">Shipping Policy</a></li>
+                    <li><a href="#contact">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Our Location & Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Chicago, IL, USA (Distribution Hub)</p>
+                <p><i class="fa-solid fa-envelope"></i> Contact@vihithaclothing.com</p>
+                <p><i class="fa-solid fa-phone"></i> +1 (800) 555-VIHI</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VIHITHA Couture. All rights reserved. Made with <i class="fa-solid fa-heart" style="color: #D4AF37;"></i> connecting India & USA.</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
